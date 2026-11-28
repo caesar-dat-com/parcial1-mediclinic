@@ -4,7 +4,7 @@ Curso: Desarrollo de software para plataformas moviles (14780) · Profesor Jonat
 Estudiante: Cesar Armando Reyes · rama `parcial-3-cesar-reyes`
 
 App movil (Ionic React + Vite) para reportar puntos del campus que necesitan atencion.
-Cada reporte guarda la ubicacion del dispositivo, una lectura del acelerometro y el clima
+Cada reporte guarda la ubicacion del dispositivo, una lectura del acelerometro, el clima y la elevacion del terreno
 estimado de ese punto.
 
 ## Como correrla
@@ -44,6 +44,7 @@ dispositivo con la misma interfaz del hook, y lo dice en pantalla. Con
 | Popup con categoria, descripcion, fecha y temperatura | `Mapa.tsx`, `bindPopup` |
 | Acelerometro 3 s con valores en vivo y ultima muestra | `useAcelerometro` |
 | Open-Meteo con las coordenadas del dispositivo + credito | `useClima`, `Mapa.tsx`, `NuevoReporte.tsx` |
+| Elevacion del terreno (`/v1/elevation` de Open-Meteo) | `useClima` (`elevacion_m`), columna `elevacion_m` en `reportes`, popup del marcador |
 | Guardar en Supabase y recargar al reabrir | `useReportes` + `supabase/schema.sql` |
 | Boton habilitado solo con datos completos | `NuevoReporte.tsx`, `listo` |
 | Mensaje y reintento ante permiso negado o fallo de red | `Mapa.tsx` y `NuevoReporte.tsx` |
@@ -64,3 +65,20 @@ El navegador de escritorio no expone el sensor: ahi la app muestra el aviso
 cambian al moverlo. Para las capturas de este repo se inyectaron eventos `devicemotion`
 sinteticos en el navegador de pruebas, igual que la ubicacion simulada; no es un dato
 inventado dentro de la app, es el sensor emulado en el entorno de captura.
+
+
+## Elevacion del terreno (requisito agregado al enunciado el 28-nov 09:57)
+
+`useClima` consulta, ademas del clima actual, el endpoint
+`https://api.open-meteo.com/v1/elevation?latitude=..&longitude=..` con las mismas
+coordenadas del dispositivo. El valor viaja en `Clima.elevacion_m`, se guarda en la
+columna `elevacion_m` de la tabla `reportes` y se muestra en tres sitios: la tarjeta de
+ubicacion del mapa, el resumen del formulario de nuevo reporte y el popup de cada
+marcador. Si el endpoint falla, la elevacion queda en `null` y se pinta "sin dato": la
+consulta de clima no se cae por eso.
+
+Si la tabla ya existia, aplicar:
+
+```sql
+alter table public.reportes add column if not exists elevacion_m double precision;
+```

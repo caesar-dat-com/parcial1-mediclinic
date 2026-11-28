@@ -41,6 +41,7 @@ export default function NuevoReportePage(p: Props) {
       accel_z: accel.muestra.z,
       temperatura_c: p.clima ? p.clima.temperatura_c : null,
       humedad_pct: p.clima ? p.clima.humedad_pct : null,
+      elevacion_m: p.clima ? p.clima.elevacion_m : null,
     });
     setGuardando(false);
     setToast(ok ? 'Reporte guardado y agregado al mapa' : 'No se pudo guardar. Intente de nuevo.');
@@ -61,7 +62,7 @@ export default function NuevoReportePage(p: Props) {
         </IonButton>
         {p.posicion
           ? <p data-test="paso1-ok">Listo: {p.posicion.lat.toFixed(5)}, {p.posicion.lng.toFixed(5)}
-              {p.clima && <> — {p.clima.temperatura_c} C, {p.clima.humedad_pct} % (<a href="https://open-meteo.com">Open-Meteo</a>)</>}
+              {p.clima && <> — {p.clima.temperatura_c} C, {p.clima.humedad_pct} %, elevacion {p.clima.elevacion_m === null ? 'sin dato' : p.clima.elevacion_m + ' m'} (<a href="https://open-meteo.com">Open-Meteo</a>)</>}
             </p>
           : <IonNote>Aun sin ubicacion.</IonNote>}
         {p.errorUbicacion && <p style={{ color: 'var(--ion-color-danger)' }}>{p.errorUbicacion}</p>}

@@ -57,10 +57,12 @@ export default function Mapa(p: Props) {
     for (const r of p.reportes) {
       const fecha = new Date(r.created_at).toLocaleString('es-CO');
       const temp = r.temperatura_c === null ? 'sin dato' : r.temperatura_c + ' C';
+      const elev = r.elevacion_m === null || r.elevacion_m === undefined ? 'sin dato' : r.elevacion_m + ' m';
       L.marker([r.latitud, r.longitud], { icon: icono })
         .bindPopup(
           '<b>' + r.categoria + '</b><br/>' + r.descripcion +
-          '<br/><small>' + fecha + '</small><br/>Temperatura: ' + temp,
+          '<br/><small>' + fecha + '</small><br/>Temperatura: ' + temp +
+          '<br/>Elevacion: ' + elev,
         )
         .addTo(capa);
     }
@@ -104,7 +106,7 @@ export default function Mapa(p: Props) {
 
           {p.clima && (
             <p data-test="clima">
-              Clima del punto: <b>{p.clima.temperatura_c} C</b> y <b>{p.clima.humedad_pct} %</b> de humedad
+              Clima del punto: <b>{p.clima.temperatura_c} C</b>, <b>{p.clima.humedad_pct} %</b> de humedad y elevacion <b>{p.clima.elevacion_m === null ? 'sin dato' : p.clima.elevacion_m + ' m'}</b>
               <br /><IonNote>Datos meteorologicos de <a href="https://open-meteo.com">Open-Meteo</a></IonNote>
             </p>
           )}

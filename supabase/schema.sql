@@ -11,7 +11,8 @@ create table if not exists public.reportes (
   accel_y      double precision,
   accel_z      double precision,
   temperatura_c double precision,
-  humedad_pct   double precision
+  humedad_pct   double precision,
+  elevacion_m   double precision
 );
 
 alter table public.reportes enable row level security;

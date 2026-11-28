@@ -13,6 +13,7 @@ export interface Reporte {
   accel_z: number | null;
   temperatura_c: number | null;
   humedad_pct: number | null;
+  elevacion_m: number | null;
 }
 
 export type NuevoReporte = Omit<Reporte, 'id' | 'created_at'>;
