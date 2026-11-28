@@ -1,109 +1,66 @@
-# Parcial 1 - Desarrollo de Software para Plataformas Móviles
+# Parcial 3 — Reportes del campus
 
-César Armando Reyes Oliveros - 2236379
-Ingeniería de Datos e IA, UAO - 2026-2S
+Curso: Desarrollo de software para plataformas moviles (14780) · Profesor Jonathan Lopez Londono
+Estudiante: Cesar Armando Reyes · rama `parcial-3-cesar-reyes`
 
-Las dos aplicaciones del parcial para el caso de MediClinic. Cada una está en su
-carpeta y funciona por separado:
+App movil (Ionic React + Vite) para reportar puntos del campus que necesitan atencion.
+Cada reporte guarda la ubicacion del dispositivo, una lectura del acelerometro y el clima
+estimado de ese punto.
 
-- `pwa-react/` - ejercicio 1, la PWA de administración de pacientes.
-- `ionic-react/` - ejercicio 2, la app de visitas del médico en Ionic.
-- `capturas/` - pantallazos de las dos corriendo.
-
-No hay backend en ninguna de las dos, todo se guarda en localStorage, y los
-pacientes de una app no se ven en la otra (usan claves distintas).
-
-## Ejercicio 1 - PWA en React
-
-Login con usuarios quemados en `src/data/usuarios.ts` (`admin@mediclinic.com` /
-`123`). Si entra bien guarda la sesión en localStorage, y como el `useState` de
-`App` arranca leyendo esa clave, al recargar la página sigue adentro. El botón de
-cerrar sesión borra la clave. Si las credenciales están mal aparece el mensaje de
-error debajo del formulario.
-
-Ya adentro está el CRUD de pacientes: formulario con nombre, apellido, CC y
-teléfono, la lista con el contador y los botones de editar y eliminar. Al editar se puede
-guardar o cancelar; la CC puede conservarse, pero no duplicar la de otro paciente. Las validaciones son
-sobre nombre y apellido (mínimo 2 letras y sin números) y sobre la CC (entre 6 y
-12 dígitos, y que no esté repetida). La lista se persiste con un `useEffect` que
-se dispara cada vez que cambia el arreglo.
-
-El buscador filtra por nombre, apellido o CC. Tanto la lista completa como el
-texto de búsqueda viven en `Pacientes.tsx`, que es el padre, y a
-`ListaPacientes.tsx` le llega por props solamente el arreglo ya filtrado, que era
-lo que pedía el punto.
-
-Para la parte de PWA seguí los pasos de la clase 2: el `manifest.json` en
-`public/` con los iconos y `display: standalone`, enlazado desde el `index.html`;
-el `service-worker.js` que genera el build a partir de `scripts/service-worker.js`
-(primero la red para el HTML y primero la caché para los archivos); y el registro en `main.tsx`. Sobre HTTPS queda pendiente el
-despliegue, en local lo probé con `vite preview` en localhost, que el navegador
-trata como origen seguro.
+## Como correrla
 
 ```bash
-cd pwa-react
-npm ci
-npm run dev
-# para ver el service worker activo toca la build:
-npm run build && npx vite preview
-```
-
-## Ejercicio 2 - App en Ionic React
-
-El login está hecho con `IonInput` / `IonButton` dentro de un `IonList`, y cuando
-las credenciales fallan sale un `IonToast` rojo arriba. La sesión también queda en
-localStorage (`medico@mediclinic.com` / `123`).
-
-Después del login la navegación es con `IonTabs`: Visitas, Pacientes y Perfil.
-
-En Visitas salen las del día ordenadas por hora, con el paciente, la hora y un
-badge de color según el estado. Al tocar una se abre `/visitas/:id` y el detalle
-lee el id con `useParams`. Desde ahí se avanza el estado en el orden que pide el
-enunciado: pendiente, en camino y finalizada. Le dejé además un botón para
-reabrirla, porque si uno se equivoca de visita no había forma de devolverse.
-
-La sesión, las visitas y los pacientes están en un context (`context/Clinica.tsx`)
-para no pasar props por toda la app; ese context es el único que escribe en
-localStorage.
-
-```bash
-cd ionic-react
-npm ci
+cd campus-reportes
+npm install
+cp .env.example .env     # opcional: llaves de Supabase
 npm run dev
 ```
 
-Las dependencias de pruebas están actualizadas y la instalación normal con
-`npm ci` funciona. Se necesita Node 22.12 o superior.
+Sin `.env` la app funciona igual: guarda los reportes en el almacenamiento local del
+dispositivo con la misma interfaz del hook, y lo dice en pantalla. Con
+`VITE_SUPABASE_URL` y `VITE_SUPABASE_KEY` usa la tabla `reportes` (script en
+`supabase/schema.sql`).
 
-## Pruebas
+## Estructura
 
-En cualquiera de las dos carpetas:
+- `campus-reportes/src/pages/Mapa.tsx` — mapa Leaflet + OpenStreetMap con atribucion visible,
+  boton Ubicarme, marcador de posicion y un marcador por reporte guardado. El popup muestra
+  categoria, descripcion, fecha y temperatura.
+- `campus-reportes/src/pages/NuevoReporte.tsx` — los tres pasos: ubicacion, movimiento
+  (3 s de acelerometro en vivo) y descripcion con categoria.
+- `campus-reportes/src/hooks/` — un hook por capacidad: `useGeolocation`, `useAcelerometro`,
+  `useClima`, `useReportes`.
+- `campus-reportes/src/lib/supabase.ts` — cliente unico.
+- `supabase/schema.sql` — tabla `reportes` con RLS.
+- `capturas/` — pantallazos de la app corriendo (viewport de iPhone 390x844 @2x).
 
-```bash
-npm ci
-npx playwright install chromium
-npm run build
-npm run lint
-npm test
-```
+## Requisitos y donde se cumplen
 
-En `ionic-react` también se ejecuta `npm run test.unit`. Las pruebas revisan la
-sesión y los cambios de estado de las visitas. Las de navegador recorren login,
-navegación, pacientes y cierre de sesión. En la PWA se cubren altas, edición,
-validaciones, búsqueda, borrado y apertura offline después de la primera visita.
+| Requisito | Donde |
+|---|---|
+| Mapa Leaflet + OSM con atribucion | `Mapa.tsx`, capa de teselas |
+| Ubicarme: centrar y marcador temporal | `useGeolocation` + `Mapa.tsx` |
+| Marcador por reporte guardado | `Mapa.tsx`, capa `capaReportes` |
+| Popup con categoria, descripcion, fecha y temperatura | `Mapa.tsx`, `bindPopup` |
+| Acelerometro 3 s con valores en vivo y ultima muestra | `useAcelerometro` |
+| Open-Meteo con las coordenadas del dispositivo + credito | `useClima`, `Mapa.tsx`, `NuevoReporte.tsx` |
+| Guardar en Supabase y recargar al reabrir | `useReportes` + `supabase/schema.sql` |
+| Boton habilitado solo con datos completos | `NuevoReporte.tsx`, `listo` |
+| Mensaje y reintento ante permiso negado o fallo de red | `Mapa.tsx` y `NuevoReporte.tsx` |
 
-El build de la PWA guarda todos los recursos que necesita para funcionar sin
-conexión. El service worker solo se registra en producción para no interferir
-con el desarrollo local.
+## Verificacion hecha
 
-## Capturas
+- `npm run build` pasa (tsc + vite).
+- Con geolocalizacion simulada en Cali (3.37730, -76.53900) la app consulto Open-Meteo en
+  vivo y mostro **25.4 C y 67 % de humedad** con el credito a Open-Meteo.
+- La atribucion del mapa se renderiza: "Leaflet | (c) colaboradores de OpenStreetMap".
+- Un reporte guardado sobrevive al cierre: tras recargar la app aparece 1 marcador y su
+  popup muestra "Infraestructura | Luminaria danada | 28/11/2026 | Temperatura: 25.4 C".
 
-En `capturas/` están los pantallazos de los dos ejercicios: login con error,
-validaciones, lista de pacientes, búsqueda, los tabs, el detalle de la visita con
-los tres estados y la sesión después de recargar.
+## Nota honesta sobre el acelerometro
 
-![Pacientes en la PWA](capturas/pwa-04-lista.png)
-
-![Visitas en Ionic](capturas/ionic-02-visitas.png)
-
-![Edición de pacientes](capturas/pwa-07-editar.png)
+El navegador de escritorio no expone el sensor: ahi la app muestra el aviso
+"este dispositivo o navegador no expone el acelerometro". En el telefono los valores x, y, z
+cambian al moverlo. Para las capturas de este repo se inyectaron eventos `devicemotion`
+sinteticos en el navegador de pruebas, igual que la ubicacion simulada; no es un dato
+inventado dentro de la app, es el sensor emulado en el entorno de captura.
