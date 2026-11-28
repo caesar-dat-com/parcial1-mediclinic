@@ -1,84 +1,49 @@
-# Parcial 3 — Reportes del campus
+# Parcial 3 — ReportaCampus
 
-Curso: Desarrollo de software para plataformas moviles (14780) · Profesor Jonathan Lopez Londono
-Estudiante: Cesar Armando Reyes · rama `parcial-3-cesar-reyes`
+Curso: Desarrollo de Software para Plataformas Móviles (NRC 14780) · Profesor Jonathan López Londoño
+Estudiante: César Armando Reyes · rama `parcial-3-cesar-reyes`
 
-App movil (Ionic React + Vite) para reportar puntos del campus que necesitan atencion.
-Cada reporte guarda la ubicacion del dispositivo, una lectura del acelerometro, el clima y la elevacion del terreno
-estimado de ese punto.
+App móvil (Ionic React + Vite) para reportar puntos del campus que necesitan atención: un sendero bloqueado, una zona inundada, una luminaria dañada. Cada reporte guarda la ubicación del dispositivo, una lectura del acelerómetro, el clima estimado del punto (Open-Meteo) y la elevación del terreno, y queda persistido en Supabase para consultarlo después desde el mapa.
 
-## Como correrla
+## Dónde está todo
+
+- [`reportacampus/`](reportacampus/) — la aplicación completa (código, `supabase/schema.sql`, capturas y README con el detalle).
+- [`reportacampus/capturas/`](reportacampus/capturas/) — 20 capturas: 01-11 del flujo completo en modo local, 12 del login contra Supabase y **13-20 del flujo real autenticado contra Supabase** (login, Ubicarme con clima y elevación reales, los tres pasos, guardado, recarga con marcadores y detalle del marcador).
+- [`supabase/schema.sql`](supabase/schema.sql) — el mismo script aplicado en el proyecto: tabla `reportes`, índice, RLS activo y las dos políticas.
+
+## Cómo correrla
 
 ```bash
-cd campus-reportes
+cd reportacampus
 npm install
-cp .env.example .env     # opcional: llaves de Supabase
+cp .env.example .env     # VITE_SUPABASE_URL y VITE_SUPABASE_KEY
 npm run dev
 ```
 
-Sin `.env` la app funciona igual: guarda los reportes en el almacenamiento local del
-dispositivo con la misma interfaz del hook, y lo dice en pantalla. Con
-`VITE_SUPABASE_URL` y `VITE_SUPABASE_KEY` usa la tabla `reportes` (script en
-`supabase/schema.sql`).
+Sin `.env` la app arranca en modo local de demostración (localStorage) y lo advierte en pantalla; con las llaves usa Supabase Auth y la tabla `reportes`.
 
-## Estructura
+## Requisitos y dónde se cumplen
 
-- `campus-reportes/src/pages/Mapa.tsx` — mapa Leaflet + OpenStreetMap con atribucion visible,
-  boton Ubicarme, marcador de posicion y un marcador por reporte guardado. El popup muestra
-  categoria, descripcion, fecha y temperatura.
-- `campus-reportes/src/pages/NuevoReporte.tsx` — los tres pasos: ubicacion, movimiento
-  (3 s de acelerometro en vivo) y descripcion con categoria.
-- `campus-reportes/src/hooks/` — un hook por capacidad: `useGeolocation`, `useAcelerometro`,
-  `useClima`, `useReportes`.
-- `campus-reportes/src/lib/supabase.ts` — cliente unico.
-- `supabase/schema.sql` — tabla `reportes` con RLS.
-- `capturas/` — pantallazos de la app corriendo (viewport de iPhone 390x844 @2x).
-
-## Requisitos y donde se cumplen
-
-| Requisito | Donde |
+| Requisito | Dónde |
 |---|---|
-| Mapa Leaflet + OSM con atribucion | `Mapa.tsx`, capa de teselas |
-| Ubicarme: centrar y marcador temporal | `useGeolocation` + `Mapa.tsx` |
-| Marcador por reporte guardado | `Mapa.tsx`, capa `capaReportes` |
-| Popup con categoria, descripcion, fecha y temperatura | `Mapa.tsx`, `bindPopup` |
-| Acelerometro 3 s con valores en vivo y ultima muestra | `useAcelerometro` |
-| Open-Meteo con las coordenadas del dispositivo + credito | `useClima`, `Mapa.tsx`, `NuevoReporte.tsx` |
-| Elevacion del terreno (`/v1/elevation` de Open-Meteo) | `useClima` (`elevacion_m`), columna `elevacion_m` en `reportes`, popup del marcador |
-| Guardar en Supabase y recargar al reabrir | `useReportes` + `supabase/schema.sql` |
-| Boton habilitado solo con datos completos | `NuevoReporte.tsx`, `listo` |
-| Mensaje y reintento ante permiso negado o fallo de red | `Mapa.tsx` y `NuevoReporte.tsx` |
+| Login y registro con Supabase | `src/hooks/useAuth.js`, `src/pages/Login.jsx` |
+| Mapa Leaflet + OSM con atribución tras iniciar sesión | `src/components/MapaCampus.jsx` |
+| Carga de reportes guardados, un marcador por reporte | `src/hooks/useReportes.js` |
+| Popup con categoría, descripción, fecha y temperatura | `src/components/MapaCampus.jsx` |
+| Ubicarme: centra el mapa y pone marcador temporal | `src/hooks/useGeolocation.js`, `src/pages/Mapa.jsx` |
+| Tres pasos: ubicación, movimiento, descripción | `src/components/NuevoReporte.jsx` |
+| Acelerómetro 3 s en vivo, última muestra válida y escucha detenida | `src/hooks/useMotion.js` |
+| Open-Meteo `current=temperature_2m,relative_humidity_2m` + `/v1/elevation`, en cada Ubicarme | `src/hooks/useClima.js` |
+| Campos `id, created_at, user_id, categoria, descripcion, latitud, longitud, accel_x/y/z, elevation, temperatura_c, humedad_pct` | `supabase/schema.sql` |
+| Guarda sólo con datos completos, confirma y agrega el marcador | `src/components/NuevoReporte.jsx`, `src/pages/Mapa.jsx` |
+| Reportes recargados desde Supabase al reabrir la app | `src/hooks/useReportes.js` (captura 19) |
+| Mensaje y reintento ante permiso negado o fallo de clima/guardado | `src/pages/Mapa.jsx`, `src/components/PanelClima.jsx` (capturas 10 y 11) |
+| Interfaz propia, distinta de la de Ionic por defecto | `src/theme/tema.css` |
 
-## Verificacion hecha
+## Verificación hecha
 
-- `npm run build` pasa (tsc + vite).
-- Con geolocalizacion simulada en Cali (3.37730, -76.53900) la app consulto Open-Meteo en
-  vivo y mostro **25.4 C y 67 % de humedad** con el credito a Open-Meteo.
-- La atribucion del mapa se renderiza: "Leaflet | (c) colaboradores de OpenStreetMap".
-- Un reporte guardado sobrevive al cierre: tras recargar la app aparece 1 marcador y su
-  popup muestra "Infraestructura | Luminaria danada | 28/11/2026 | Temperatura: 25.4 C".
+- `npm run build` pasa.
+- Esquema aplicado en el proyecto Supabase real y guardado probado de extremo a extremo: login real, reporte creado desde la app (`insert` HTTP 201) y leído de vuelta con `select` autenticado; RLS activo, cada usuario sólo inserta con su propio `user_id`.
+- Las llaves viven únicamente en `.env` (ignorado por git); en el repo sólo va `.env.example` vacío.
 
-## Nota honesta sobre el acelerometro
-
-El navegador de escritorio no expone el sensor: ahi la app muestra el aviso
-"este dispositivo o navegador no expone el acelerometro". En el telefono los valores x, y, z
-cambian al moverlo. Para las capturas de este repo se inyectaron eventos `devicemotion`
-sinteticos en el navegador de pruebas, igual que la ubicacion simulada; no es un dato
-inventado dentro de la app, es el sensor emulado en el entorno de captura.
-
-
-## Elevacion del terreno (requisito agregado al enunciado el 28-nov 09:57)
-
-`useClima` consulta, ademas del clima actual, el endpoint
-`https://api.open-meteo.com/v1/elevation?latitude=..&longitude=..` con las mismas
-coordenadas del dispositivo. El valor viaja en `Clima.elevacion_m`, se guarda en la
-columna `elevacion_m` de la tabla `reportes` y se muestra en tres sitios: la tarjeta de
-ubicacion del mapa, el resumen del formulario de nuevo reporte y el popup de cada
-marcador. Si el endpoint falla, la elevacion queda en `null` y se pinta "sin dato": la
-consulta de clima no se cae por eso.
-
-Si la tabla ya existia, aplicar:
-
-```sql
-alter table public.reportes add column if not exists elevacion_m double precision;
-```
+Detalle completo, limitaciones y cómo se generaron las capturas: [`reportacampus/README.md`](reportacampus/README.md).

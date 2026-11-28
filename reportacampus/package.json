@@ -1,0 +1,29 @@
+{
+  "name": "reportacampus",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "capturas": "bash scripts/correr-capturas.sh local"
+  },
+  "dependencies": {
+    "@capacitor/core": "^8.6.2",
+    "@capacitor/geolocation": "^8.2.5",
+    "@capacitor/motion": "^8.0.1",
+    "@ionic/react": "^9.0.13",
+    "@supabase/supabase-js": "^2.119.2",
+    "ionicons": "^8.1.1",
+    "leaflet": "^1.9.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-leaflet": "^5.0.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.1.2",
+    "puppeteer-core": "^25.18.1",
+    "vite": "^8.3.6"
+  }
+}

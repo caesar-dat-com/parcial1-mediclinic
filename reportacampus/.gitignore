@@ -1,0 +1,13 @@
+node_modules
+dist
+dist-ssr
+*.log
+*.local
+.DS_Store
+.vscode/*
+.idea
+
+# Variables de entorno (llaves): nunca al repositorio
+.env
+.env.*
+!.env.example

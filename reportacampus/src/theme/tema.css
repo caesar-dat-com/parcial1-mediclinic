@@ -1,0 +1,435 @@
+/* Tema propio de ReportaCampus: verde bosque + ámbar sobre fondo papel.
+   Reemplazo a propósito la paleta azul por defecto de Ionic. */
+:root {
+  --rc-verde: #0f5b52;
+  --rc-verde-osc: #0a3f39;
+  --rc-ambar: #f2a93b;
+  --rc-papel: #f6f1e7;
+  --rc-tinta: #1d2a28;
+  --rc-borde: #e3dccd;
+  --rc-sombra: 0 10px 30px rgba(10, 63, 57, 0.16);
+
+  --ion-font-family: 'Trebuchet MS', 'Segoe UI', system-ui, sans-serif;
+  --ion-background-color: var(--rc-papel);
+  --ion-text-color: var(--rc-tinta);
+
+  --ion-color-primary: #0f5b52;
+  --ion-color-primary-rgb: 15, 91, 82;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #0d5048;
+  --ion-color-primary-tint: #276b63;
+
+  --ion-color-secondary: #f2a93b;
+  --ion-color-secondary-rgb: 242, 169, 59;
+  --ion-color-secondary-contrast: #1d2a28;
+  --ion-color-secondary-contrast-rgb: 29, 42, 40;
+  --ion-color-secondary-shade: #d59534;
+  --ion-color-secondary-tint: #f3b24f;
+
+  --ion-color-success: #2f9e44;
+  --ion-color-success-rgb: 47, 158, 68;
+  --ion-color-danger: #c92a2a;
+  --ion-color-danger-rgb: 201, 42, 42;
+  --ion-color-warning: #e67700;
+  --ion-color-warning-rgb: 230, 119, 0;
+}
+
+.pantalla-carga {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  background: var(--rc-papel);
+}
+
+/* ---------- Barra superior ---------- */
+.barra {
+  --background: linear-gradient(120deg, var(--rc-verde-osc), var(--rc-verde));
+  --color: #fff;
+  --border-width: 0;
+}
+.barra ion-title {
+  font-weight: 800;
+  letter-spacing: 0.3px;
+}
+.barra ion-button {
+  --color: #fff;
+}
+.subtitulo {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 500;
+  opacity: 0.85;
+}
+
+/* ---------- Tarjetas y botones ---------- */
+.tarjeta {
+  background: #fff;
+  border: 1px solid var(--rc-borde);
+  border-radius: 20px;
+  box-shadow: var(--rc-sombra);
+  padding: 14px;
+}
+.boton-principal {
+  --background: var(--rc-verde);
+  --background-activated: var(--rc-verde-osc);
+  --color: #fff;
+  --border-radius: 999px;
+  --box-shadow: 0 6px 16px rgba(15, 91, 82, 0.35);
+  font-weight: 700;
+  text-transform: none;
+  letter-spacing: 0;
+}
+.boton-secundario {
+  --background: var(--rc-ambar);
+  --background-activated: #d59534;
+  --color: var(--rc-tinta);
+  --border-radius: 999px;
+  --box-shadow: none;
+  font-weight: 700;
+  text-transform: none;
+  letter-spacing: 0;
+}
+.grande {
+  height: 50px;
+  flex: 1;
+}
+
+/* ---------- Login ---------- */
+.fondo-login {
+  --background: radial-gradient(circle at 20% 0%, #1f7a6e 0%, var(--rc-verde-osc) 55%, #062925 100%);
+}
+.login-marca {
+  color: #fff;
+  text-align: center;
+  padding: 64px 24px 24px;
+}
+.login-logo {
+  width: 76px;
+  height: 76px;
+  margin: 0 auto 12px;
+  display: grid;
+  place-items: center;
+  font-size: 40px;
+  background: var(--rc-ambar);
+  border-radius: 24px;
+  transform: rotate(-6deg);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+}
+.login-marca h1 {
+  font-size: 2rem;
+  font-weight: 800;
+  margin: 8px 0 4px;
+}
+.login-marca p {
+  margin: 0;
+  opacity: 0.85;
+}
+.login-tarjeta {
+  margin: 8px 18px 24px;
+  padding: 18px;
+}
+.lista-form {
+  background: transparent;
+  margin: 14px 0 6px;
+}
+.campo {
+  --background: var(--rc-papel);
+  --border-radius: 14px;
+  --highlight-color-focused: var(--rc-verde);
+  margin-bottom: 10px;
+  border-radius: 14px;
+}
+.nota-modo {
+  text-align: center;
+  font-size: 0.8rem;
+  margin: 12px 0 0;
+}
+
+/* Segmento con forma de "píldora" propia */
+.segmento-propio {
+  --background: var(--rc-papel);
+  border-radius: 999px;
+  padding: 4px;
+}
+.segmento-propio ion-segment-button {
+  --indicator-color: var(--rc-verde);
+  --color: var(--rc-tinta);
+  --color-checked: #fff;
+  --indicator-height: 100%;
+  --border-radius: 999px;
+  --indicator-box-shadow: none;
+  min-height: 38px;
+  min-width: 0;
+  flex: 1 1 auto;
+  --padding-start: 6px;
+  --padding-end: 6px;
+  font-size: 0.86rem;
+  text-transform: none;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.segmento-propio ion-segment-button::part(indicator-background) {
+  border-radius: 999px;
+}
+
+/* ---------- Mapa ---------- */
+.contenido-mapa {
+  --background: var(--rc-papel);
+}
+.mapa-envoltura {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+.mapa {
+  width: 100%;
+  height: 100%;
+}
+.capa-inferior {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: calc(14px + env(safe-area-inset-bottom));
+  z-index: 500;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.acciones {
+  display: flex;
+  gap: 10px;
+}
+.alerta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-left: 6px solid var(--ion-color-danger);
+  font-size: 0.88rem;
+}
+
+/* Marcadores propios */
+.pin-envoltura {
+  background: none;
+  border: none;
+}
+.pin {
+  width: 30px;
+  height: 30px;
+  background: var(--pin);
+  border: 3px solid #fff;
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+  display: grid;
+  place-items: center;
+}
+.pin span {
+  width: 9px;
+  height: 9px;
+  background: #fff;
+  border-radius: 50%;
+}
+.yo {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: rgba(242, 169, 59, 0.35);
+  display: grid;
+  place-items: center;
+  animation: latido 1.6s infinite;
+}
+.yo span {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--rc-ambar);
+  border: 3px solid #fff;
+}
+@keyframes latido {
+  0% { box-shadow: 0 0 0 0 rgba(242, 169, 59, 0.6); }
+  100% { box-shadow: 0 0 0 16px rgba(242, 169, 59, 0); }
+}
+
+/* Detalle del marcador (popup) */
+.leaflet-popup-content-wrapper {
+  border-radius: 16px;
+}
+.detalle {
+  min-width: 200px;
+  font-family: var(--ion-font-family);
+}
+.detalle .chip {
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.75rem;
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+.detalle-desc {
+  font-size: 0.95rem;
+  margin: 8px 0 !important;
+}
+.detalle ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.6;
+}
+
+/* ---------- Panel de clima ---------- */
+.coords {
+  font-size: 0.8rem;
+  color: #5c6b68;
+  margin-bottom: 8px;
+}
+.clima-datos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.clima-datos div {
+  background: var(--rc-papel);
+  border-radius: 14px;
+  padding: 8px;
+  text-align: center;
+}
+.clima-datos strong {
+  display: block;
+  font-size: 1.15rem;
+  color: var(--rc-verde);
+}
+.clima-datos small {
+  font-size: 0.72rem;
+  color: #5c6b68;
+}
+.clima-cargando,
+.clima-error {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+}
+
+/* ---------- Modal de nuevo reporte ---------- */
+.contenido-modal {
+  --background: var(--rc-papel);
+  --padding-start: 14px;
+  --padding-end: 14px;
+}
+.paso {
+  background: #fff;
+  border: 1px solid var(--rc-borde);
+  border-radius: 20px;
+  padding: 14px;
+  margin: 14px 0;
+}
+.paso.listo {
+  border-color: #8ccfb9;
+}
+.paso header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.paso h2 {
+  font-size: 1.02rem;
+  font-weight: 800;
+  margin: 0;
+}
+.paso-num {
+  width: 30px;
+  height: 30px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: var(--rc-ambar);
+  font-weight: 800;
+}
+.paso.listo .paso-num {
+  background: var(--rc-verde);
+  color: #fff;
+}
+.ejes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.eje {
+  background: var(--rc-papel);
+  border-radius: 14px;
+  padding: 10px 6px;
+  text-align: center;
+  transition: background 0.2s;
+}
+.ejes.activos .eje {
+  background: #fff4dd;
+  outline: 2px solid var(--rc-ambar);
+}
+.eje small {
+  display: block;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: #5c6b68;
+}
+.eje strong {
+  font-size: 1.3rem;
+  font-variant-numeric: tabular-nums;
+}
+.aviso-simulado {
+  background: #fff3bf;
+  border: 1px dashed #e67700;
+  color: #7a4100;
+  border-radius: 12px;
+  padding: 6px 10px;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+.ayuda {
+  font-size: 0.85rem;
+  color: #5c6b68;
+  margin: 6px 0;
+}
+.ayuda.ok {
+  color: var(--ion-color-success);
+}
+.ayuda.error {
+  color: var(--ion-color-danger);
+}
+.paso .segmento-propio {
+  margin-bottom: 10px;
+}
+.paso .campo {
+  margin: 0;
+}
+.pie-modal {
+  padding: 4px 0 30px;
+}
+
+.barra ion-buttons ion-button {
+  text-transform: none;
+  font-weight: 700;
+}
+
+/* El indicador de Ionic en modo md es una línea: pinto yo la píldora del botón elegido */
+.segmento-propio ion-segment-button.segment-button-checked {
+  background: var(--rc-verde);
+  border-radius: 999px;
+  color: #fff;
+}
+.segmento-propio ion-segment-button::part(indicator) {
+  display: none;
+}
+.segmento-propio ion-label {
+  overflow: visible;
+  text-overflow: clip;
+  white-space: nowrap;
+}
+.paso .segmento-propio ion-segment-button {
+  font-size: 0.78rem;
+  --padding-start: 2px;
+  --padding-end: 2px;
+}
